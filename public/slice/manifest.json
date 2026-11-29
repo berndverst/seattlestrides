@@ -1,0 +1,42 @@
+{
+  "scope": "representative slice",
+  "bounds": [
+    -122.367,
+    47.624,
+    -122.28,
+    47.701
+  ],
+  "osm": "washington-261127.osm.pbf",
+  "osmSha256": "43d0945d544f4d6b012da921e84b5025401be164e72fa13cb5625c97d0ce363c",
+  "nodes": 203365,
+  "edges": 225379,
+  "elevation": [
+    {
+      "file": "USGS_13_n48w123.tif",
+      "points": 203365,
+      "crs": "EPSG:4269",
+      "pixelSize": [
+        9.259259269220167e-05,
+        9.25925927753796e-05
+      ],
+      "sha256": "23ee8ea838076717326bdb3f6c9d349b3d241ca19d9fe8e92ee191ccd1cf3da0"
+    }
+  ],
+  "corridorPortions": 0,
+  "missingElevation": 0,
+  "uncertainDeckEdges": 1379,
+  "assets": {
+    "network.bin.gz": {
+      "bytes": 1798390,
+      "sha256": "355e7e1592b79f8bc923e04ff739b215e868d3bd07468d12907ccc69d9d223cc"
+    },
+    "elevation.bin.gz": {
+      "bytes": 252150,
+      "sha256": "92bb316b2f68823f4b22d21b08fe2aacbf4be1d609a058242441b1182faf9f84"
+    },
+    "context.json.gz": {
+      "bytes": 669294,
+      "sha256": "b0efd1b1540aef8faddb7228aae35b0ac134d56a3d60b74f40cca5415e2ec5ac"
+    }
+  }
+}

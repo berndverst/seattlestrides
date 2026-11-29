@@ -1,0 +1,180 @@
+{
+  "scope": "Seattle and nearby connections",
+  "bounds": [
+    -122.465,
+    47.48,
+    -122.185,
+    47.767
+  ],
+  "osm": "washington-261127.osm.pbf",
+  "osmSha256": "43d0945d544f4d6b012da921e84b5025401be164e72fa13cb5625c97d0ce363c",
+  "nodes": 709059,
+  "edges": 775192,
+  "elevation": [
+    {
+      "file": "USGS_1M_10_x54y527_WA_KingCounty_2021_B21.tif",
+      "points": 103503,
+      "crs": "EPSG:26910",
+      "pixelSize": [
+        1,
+        1
+      ],
+      "sha256": "582b477cb47aae0232fe6dadc9ffe93f916fd2ec9d8396b27dcd3463f1245854"
+    },
+    {
+      "file": "USGS_1M_10_x54y528_WA_KingCounty_2021_B21.tif",
+      "points": 133088,
+      "crs": "EPSG:26910",
+      "pixelSize": [
+        1,
+        1
+      ],
+      "sha256": "3568a1642622604ce0d59ebd679726ff85f9d84ad9adfc998124e31ccf25a714"
+    },
+    {
+      "file": "USGS_1M_10_x54y529_WA_KingCounty_2021_B21.tif",
+      "points": 88558,
+      "crs": "EPSG:26910",
+      "pixelSize": [
+        1,
+        1
+      ],
+      "sha256": "a710568783c543c9df870cd927ba0fc5ec1ed10c21c952f5999159da7e49bc86"
+    },
+    {
+      "file": "USGS_1M_10_x54y530_WA_KingCounty_2021_B21.tif",
+      "points": 476,
+      "crs": "EPSG:26910",
+      "pixelSize": [
+        1,
+        1
+      ],
+      "sha256": "7ff74016d50eeb1fd9b074ce3a54cdad36d71c119d4b4bcfe9842254fa794c12"
+    },
+    {
+      "file": "USGS_1M_10_x55y526_WA_KingCounty_2021_B21.tif",
+      "points": 1993,
+      "crs": "EPSG:26910",
+      "pixelSize": [
+        1,
+        1
+      ],
+      "sha256": "2e29eef01e981119d74d67af6dff1ad2c7207e265ac6a9bef55c7dee3d6c3f0d"
+    },
+    {
+      "file": "USGS_1M_10_x55y527_WA_KingCounty_2021_B21.tif",
+      "points": 109039,
+      "crs": "EPSG:26910",
+      "pixelSize": [
+        1,
+        1
+      ],
+      "sha256": "aff54654400a7ae3efb63ce23815d6a968e020559e440f6ad54a0568b681b574"
+    },
+    {
+      "file": "USGS_1M_10_x55y528_WA_KingCounty_2021_B21.tif",
+      "points": 165198,
+      "crs": "EPSG:26910",
+      "pixelSize": [
+        1,
+        1
+      ],
+      "sha256": "f8dffbb25a13b72382073e4622627dda6be3a5e80bcb3a48213107f6383c1b05"
+    },
+    {
+      "file": "USGS_1M_10_x55y529_WA_KingCounty_2021_B21.tif",
+      "points": 103853,
+      "crs": "EPSG:26910",
+      "pixelSize": [
+        1,
+        1
+      ],
+      "sha256": "ea9a3ab27c23da001a0ae2870ac87823e92857b2092028daffd2185ac513dd42"
+    },
+    {
+      "file": "USGS_1M_10_x56y527_WA_KingCounty_2021_B21.tif",
+      "points": 1338,
+      "crs": "EPSG:26910",
+      "pixelSize": [
+        1,
+        1
+      ],
+      "sha256": "c839cd93072ae487a31cad4aab8d9d96ecd1c737ded608124bb07defbe05464d"
+    },
+    {
+      "file": "USGS_1M_10_x56y528_WA_KingCounty_2021_B21.tif",
+      "points": 1389,
+      "crs": "EPSG:26910",
+      "pixelSize": [
+        1,
+        1
+      ],
+      "sha256": "68235221a323c6393a634c87e2f3c0a3e079fd2c5417ab9f82133db191582369"
+    },
+    {
+      "file": "USGS_1M_10_x56y529_WA_KingCounty_2021_B21.tif",
+      "points": 624,
+      "crs": "EPSG:26910",
+      "pixelSize": [
+        1,
+        1
+      ],
+      "sha256": "6f06530636f262c8b4d3f8d79b85c6a1d2749cca264c71cb4657d948412902ec"
+    }
+  ],
+  "corridorPortions": 775,
+  "missingElevation": 0,
+  "uncertainDeckEdges": 5381,
+  "assets": {
+    "network.bin.gz": {
+      "bytes": 2511960,
+      "sha256": "9ea8c7e1aa2b30151301e180301f009b75d5ac8092db35e632156b1ce9648eb4"
+    },
+    "elevation.bin.gz": {
+      "bytes": 781585,
+      "sha256": "af3f810b581c6c72465beded6a025b8a3c36c6d780b83f8f7cc4a6de20b03001"
+    },
+    "context.json.gz": {
+      "bytes": 2360125,
+      "sha256": "795ba6ccad1b2cbc8840d48747d1ce2defca5173934648862f8b5275003804c2"
+    },
+    "city.json.gz": {
+      "bytes": 636890,
+      "sha256": "c0e451a1f741651f6d0d591d289f34dd707379a0203b280d7224246dd63b4210"
+    },
+    "lookup.json.gz": {
+      "bytes": 53905,
+      "sha256": "cc0316d31e7380b8ab9acc9236de837a6e717e3f2664a5976f1ee579d2444bad"
+    },
+    "tiles-index.json": {
+      "bytes": 170991,
+      "sha256": "a4ae9ed4d646b18928d365994486c595c68ae4064436001109019075bc80e0bc"
+    },
+    "starter.json.gz": {
+      "bytes": 13327,
+      "sha256": "1a0854a551284369301a768eecf76ca6e7d06fa2db46161f134288bfb0047e77"
+    }
+  },
+  "layers": {
+    "restrooms": 157,
+    "fountains": 225,
+    "parks": 2826,
+    "parkTrails": 1597,
+    "multiUseTrails": 206,
+    "bikeFacilities": 3669,
+    "water": 331,
+    "sidewalks": "inventoried only",
+    "crosswalks": "inventoried only",
+    "stairs": "inventoried only",
+    "streetNetwork": "inventoried only"
+  },
+  "unavailable": [],
+  "boundarySha256": "b3b436afcb5c960c59c3e94cace30572898ebf4dec898f3f221bc1d2253988c7",
+  "format": "STR2",
+  "tiles": {
+    "minzoom": 10,
+    "maxzoom": 15,
+    "count": 1475,
+    "bytes": 15696849
+  }
+}

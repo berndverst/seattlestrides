@@ -1,0 +1,69 @@
+{
+  "retrievedOn": "2026-11-28",
+  "coverage": "Seattle municipal area, a small fringe, and connected nearby trail corridors",
+  "snapshotManifest": "./data/manifest.json",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "role": "Pedestrian topology, basemap, local place names, amenities",
+      "version": "Geofabrik Washington extract 2026-11-27",
+      "source": "https://download.geofabrik.de/north-america/us/washington/washington-261127.osm.pbf",
+      "terms": "https://www.openstreetmap.org/copyright",
+      "distribution": "ODbL 1.0; derivative database and implementation format available in this package",
+      "refresh": "Pin a dated extract and rerun routing checks monthly or after important local changes"
+    },
+    {
+      "name": "United States Census Bureau",
+      "role": "Seattle municipal polygon",
+      "version": "TIGERweb incorporated place GEOID 5363000, acquired 2026-11-28",
+      "source": "https://tigerweb.geo.census.gov/tigerweb/",
+      "distribution": "US federal government geographic data",
+      "refresh": "Recheck annually or when the authoritative municipal release changes"
+    },
+    {
+      "name": "U.S. Geological Survey 3D Elevation Program",
+      "role": "Independent bare-earth elevation samples",
+      "version": "Washington King County 2021 B21; exact 1 m DEM filenames and hashes in snapshot manifest",
+      "source": "https://catalog.data.gov/dataset/1-meter-digital-elevation-models-dems-usgs-national-map-3dep-downloadable-data-collection-7c2ac",
+      "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "distribution": "USGS produced data, credited; terrain below a bridge is not a deck value",
+      "refresh": "Revalidate when new project rasters are published; use manifest-pinned input order"
+    },
+    {
+      "name": "City of Seattle GeoData",
+      "role": "Reference parks, trails, bikeways, fountains, restrooms and inventory; in-service greenways bias only existing legal edges",
+      "version": "Per-feature-service dates and record counts in city.json.gz",
+      "source": "https://data-seattlecitygis.opendata.arcgis.com/",
+      "terms": "https://data.seattle.gov/stories/s/Data-Policy/6ukr-wvup/",
+      "distribution": "Independent from the ODbL database; no implied access or amenity hours",
+      "refresh": "Monthly; count active facilities and verify no source endpoint silently vanished"
+    },
+    {
+      "name": "King County GIS",
+      "role": "Regional shoreline and waterbody reference geometry",
+      "version": "Per-feature-service date in city.json.gz",
+      "source": "https://www.arcgis.com/home/item.html?id=2a4c8808713946d8ac22e9b7b27b284f",
+      "terms": "https://kingcounty.gov/en/dept/kcit/data-information-services/gis-center/about/terms-conditions-copyrights",
+      "distribution": "Data provided by permission of King County, as-is and not for sale without written agreement",
+      "refresh": "Review with municipal overlays"
+    },
+    {
+      "name": "King County Metro",
+      "role": "Official local-input static schedule",
+      "version": "Test input FAL26-161.6",
+      "source": "https://metro.kingcounty.gov/GTFS/google_transit.zip",
+      "terms": "https://kingcounty.gov/so-so/dept/metro/rider-tools/mobile-and-web-apps/#toc-transit-data-terms-of-use",
+      "distribution": "Not bundled; imported on device under agency terms",
+      "refresh": "Obtain the current ZIP before planning, reject uncovered dates"
+    },
+    {
+      "name": "Sound Transit",
+      "role": "Official local-input static schedule and optional ride shapes",
+      "version": "Test input SC-Fall-2026.6",
+      "source": "https://www.soundtransit.org/GTFS-rail/40_gtfs.zip",
+      "terms": "https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd/transit-data-terms-use",
+      "distribution": "Not bundled; use unchanged input ZIP locally, no transformed feed distribution",
+      "refresh": "Use the current agency ZIP and reject uncovered dates"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+.data-cache/
+.playwright-mcp/
+*.osm.pbf
+*.tif
+*.zip

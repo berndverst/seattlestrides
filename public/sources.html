@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" href="./stride.svg" type="image/svg+xml">
+    <title>Data &amp; coverage | Seattle Stride</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; color: #1d3831; background: #f7f6ef; font: 1rem/1.6 system-ui, sans-serif; }
+      header { background: #193b33; padding: 18px max(16px, calc((100% - 780px) / 2)); }
+      a { color: #225548; text-underline-offset: .15em; }
+      header a { color: #fffcf6; white-space: nowrap; font-weight: 750; }
+      main { max-width: 815px; margin: 24px auto; padding: 0 17px 38px; }
+      h1 { font: 600 clamp(2.4rem, 6vw, 3.9rem)/1 Georgia, serif; margin-bottom: 12px; }
+      h2 { font: 650 1.65rem/1.1 Georgia, serif; margin: 0 0 .65em; }
+      p, ul { margin: .55em 0; }
+      section { margin-top: 15px; border: 1px solid #dce1d7; border-radius: 12px; padding: 16px 21px; background: #fffcf6; }
+      .links { overflow-wrap: anywhere; }
+      .muted { color: #52665c; }
+      :focus-visible { outline: 3px solid #177e81; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <header><a href="./">← Seattle Stride</a></header>
+    <main>
+      <h1>Data &amp; coverage</h1>
+      <p>Seattle Stride serves the same static map and routing files to every visitor. Your pins, browser location, searches, timetable ZIPs, and saved routes stay on your device. Route coordinates leave the app only when you choose to share or export them.</p>
+      <p class="muted"><a href="./third-party-notices.txt">Bundled JavaScript license notices (production build)</a></p>
+      <section>
+        <h2>Pedestrian network and basemap</h2>
+        <p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Network and context data are derived from the <a href="https://download.geofabrik.de/north-america/us/washington.html">Geofabrik Washington extract</a> and available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a>. Seattle Stride’s source code, City layers and USGS terrain are separate from that database.</p>
+        <p>Coverage is Seattle city limits plus nearby mapped trail corridors, not the entire Puget Sound. The Seattle polygon is from <a href="https://tigerweb.geo.census.gov/tigerweb/">U.S. Census TIGERweb</a>. Connections come only from shared nodes or a split along the same mapped edge. Motorways, highway roadway centerlines, ramps, explicit pedestrian restrictions, and known closed or private paths are excluded. A separately mapped legal path may run alongside or cross a highway.</p>
+        <p>Road centerlines may represent a tagged sidewalk; this is not a curb-by-curb pedestrian survey. Pins can snap to a connected legal path up to 160 m away. A dashed snap is not a mapped passage and is not included in the running distance.</p>
+        <p class="links"><a href="./source-manifest.json">Sources, licenses and refresh rules</a> · <a href="./data/manifest.json">Snapshot counts and integrity hashes</a> · <a href="./data/network.bin.gz">Pedestrian network database</a> · <a href="./data/context.json.gz">OSM map context database</a> · <a href="./data-format.txt">Machine-readable data format</a></p>
+      </section>
+      <section>
+        <h2>Seattle parks, trails and amenities</h2>
+        <p>Reference data from <a href="https://data-seattlecitygis.opendata.arcgis.com/">City of Seattle GeoData</a>, subject to the City’s <a href="https://data.seattle.gov/stories/s/Data-Policy/6ukr-wvup/">Terms of Use</a>. Includes Seattle Parks trails, park boundaries, park restrooms and drinking fountains, and SDOT multi-use trail/bike facilities. In-service neighborhood greenways give preference to nearby aligned streets already in the legal graph. Sidewalk, crosswalk, stairway and street-network sources are inventoried; they do not establish connections or by themselves authorize travel.</p>
+        <p>Shoreline data: data provided by permission of King County, subject to <a href="https://kingcounty.gov/en/dept/kcit/data-information-services/gis-center/about/terms-conditions-copyrights">King County GIS terms</a>. Data are supplied as-is and are not for survey purposes. Do not sell County GIS data without a written agreement.</p>
+        <p>Water and restroom availability, hours, fees, and paths to individual amenities are not verified. Trail overlays are reference geometry, not proof of access. Follow signs and local closures.</p>
+      </section>
+      <section>
+        <h2>Elevation and route limits</h2>
+        <p>Terrain: U.S. Geological Survey <a href="https://catalog.data.gov/dataset/1-meter-digital-elevation-models-dems-usgs-national-map-3dep-downloadable-data-collection-7c2ac">3DEP 1-meter bare-earth elevation</a>, with 1/3-arc-second fallback where needed. Elevation gaps on structures are not substituted with terrain underneath.</p>
+        <p>Grade is the steepest uphill change over a 60 m distance window after smoothing; a short known section uses its full length. Sustained climb stops when elevation falls at least 6 m from the hilltop. Caps are tested over the entire run, including through waypoints, and reject unknown elevation. Gain on profiles with gaps counts known sections only.</p>
+        <p>The generator aims within 5% of the total and every specified leg when targets are provided. Point-to-point plans can use Any distance to omit the total target without disabling leg targets. Longer targeted runs search several regional detours, rather than relying on one distance from the start. If no match is found in the bounded search, the app shows a shorter or longer option with its distance gap, or reports no route. Surface and hill preferences are soft unless you specify a cap. A labeled Green Lake example may appear while the city graph loads and the planner still has its original settings.</p>
+      </section>
+      <section>
+        <h2>Transit schedules and GPX</h2>
+        <p>For scheduled transit plus a run, download the official <a href="https://kingcounty.gov/so-so/dept/metro/rider-tools/mobile-and-web-apps/#toc-transit-data-terms-of-use">King County Metro</a> and <a href="https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd/otd-downloads">Sound Transit</a> GTFS ZIPs, accept the agency terms, and open the unchanged files in the route planner. Sound Transit’s <a href="https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd/transit-data-terms-use">terms</a> prohibit changing published data, so this site does not distribute a transformed feed.</p>
+        <p>Timetables cover service dates in Seattle time, not live delays, service alerts, frequency-only trips, fares, or station access details. Get current service information before leaving. Route lines and GPX distance marks begin at the running start, not at the transit origin.</p>
+        <p>GPX contains the run track, not transit travel. In <a href="https://support.garmin.com/en-GB/?faq=wKuZXCaZRP4mWPX5aRz5h5&amp;tab=topics">Garmin Connect</a>, open Training &amp; Planning → Courses → Import to import the downloaded file. Live Garmin import has not been tested.</p>
+      </section>
+    </main>
+  </body>
+</html>

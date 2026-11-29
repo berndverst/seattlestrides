@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#193b33" />
+    <meta name="description" content="Plan trail-first Seattle running routes. Your running locations never leave your device." />
+    <link rel="icon" type="image/svg+xml" href="./stride.svg" />
+    <title>Seattle Stride - Running Route Planner</title>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="Seattle Stride home">
+        <svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12"/><path d="M7 29l8-12 5 7 6-12 9 17M8 32h26"/></svg>
+        <span>Seattle<span class="brand-accent">Stride</span><small>RUN ROUTE PLANNER</small></span>
+      </a>
+      <div class="mast-tag">Designed for the long way home.</div>
+      <button id="saved-button" class="button subtle" type="button">Saved runs <span id="saved-count">0</span></button>
+    </header>
+    <main>
+      <section class="workspace" aria-label="Running route planner">
+        <section class="map-pane" aria-label="Seattle running map">
+          <div id="map" aria-label="Interactive route map"></div>
+          <div class="map-crosshair" id="map-crosshair" aria-hidden="true" hidden></div>
+          <div class="map-caption"><span class="live-dot"></span><span id="coverage">SEATTLE, WA</span></div>
+          <div class="map-tools">
+            <button type="button" class="button map-button" id="locate" title="Use my current location as the start" aria-label="Use my current location as the start">Locate</button>
+            <button type="button" class="button map-button" id="fit">Fit route</button>
+            <button type="button" class="button map-button" id="map-expand" aria-expanded="false">Larger map</button>
+            <details class="map-settings" id="map-settings">
+              <summary class="button map-button">Layers</summary>
+              <div class="map-settings-panel">
+                <label class="layer-check"><input type="checkbox" id="show-amenities" checked /> Water &amp; restrooms</label>
+                <label class="layer-check"><input type="checkbox" id="show-grade" /> Color run by grade</label>
+                <ul id="grade-key" class="grade-key" aria-label="Grade colors" hidden>
+                  <li><i class="grade-downhill"></i>Downhill</li><li><i class="grade-easy"></i>0–5%</li>
+                  <li><i class="grade-moderate"></i>5–10%</li><li><i class="grade-steep"></i>10%+</li>
+                  <li><i class="grade-unknown"></i>Unknown</li>
+                </ul>
+                <label for="distance-markers">Distance markers</label>
+                <select id="distance-markers">
+                  <option value="off">Off</option>
+                  <option value="mi">Every mile</option>
+                  <option value="km">Every kilometer</option>
+                </select>
+                <p id="marker-note" role="status"></p>
+              </div>
+            </details>
+          </div>
+          <div class="pin-toolbar" id="pin-toolbar" role="group" aria-label="Place route pins on the map">
+            <button type="button" class="button map-button" id="pick-start" data-pin="start">Start</button>
+            <button type="button" class="button map-button" id="pick-finish" data-pin="finish">Finish</button>
+            <button type="button" class="button map-button" id="pick-via" data-pin="via">+ Waypoint</button>
+          </div>
+          <div class="map-placement" id="map-placement" hidden>
+            <button type="button" class="button map-button" id="pin-center">Use map center</button>
+            <button type="button" class="button map-button" id="pin-cancel">Cancel</button>
+          </div>
+          <p class="map-instruction" id="map-instruction" aria-live="polite"></p>
+          <div class="map-attribution"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a><a href="./sources.html">Data</a></div>
+        </section>
+        <aside class="planning">
+          <div class="intro">
+            <p class="eyebrow"><span></span> THE EMERALD CITY</p>
+            <h1>Find your next run.</h1>
+            <p>Seattle trails, streets, and waterfronts. Pick a distance, and make the city yours.</p>
+          </div>
+          <form id="planner">
+            <details class="quick-runs">
+              <summary>Explore Seattle run ideas</summary>
+              <div id="presets" class="quick-runs-grid"></div>
+            </details>
+            <fieldset class="shape-field">
+              <legend>Route type</legend>
+              <div class="shapes">
+                <label><input type="radio" name="mode" value="loop" checked /> <span>Loop</span></label>
+                <label><input type="radio" name="mode" value="point" /> <span>Point to point</span></label>
+                <label><input type="radio" name="mode" value="outback" /> <span>Out &amp; back</span></label>
+                <label><input type="radio" name="mode" value="transit" /> <span>Transit + run</span></label>
+              </div>
+            </fieldset>
+            <p class="shape-note" id="shape-note">A loop returns to your start.</p>
+            <label id="any-distance-toggle" class="any-distance-toggle" hidden>
+              <input id="any-distance" type="checkbox" aria-controls="distance" /> Any distance
+            </label>
+            <div class="distance-box">
+              <label id="distance-caption" for="distance">Target distance</label>
+              <div class="distance-controls">
+                <input id="distance" type="number" step="any" min="0.19" value="3.1" required />
+                <label class="sr" id="units-label" for="units">Distance units</label>
+                <select id="units"><option value="mi">mi</option><option value="km">km</option></select>
+              </div>
+            </div>
+            <div id="point-list"></div>
+            <div class="point-toolbar"><button id="waypoint" class="button inline" type="button">+ Add waypoint</button><button id="reverse-pins" class="button inline" type="button" hidden>Reverse pins</button></div>
+            <details id="transit-options" hidden>
+              <summary>Transit schedule</summary>
+              <label for="departure">Departure (Seattle time)</label>
+              <input id="departure" type="datetime-local" />
+              <p>Scheduled service only. Load official GTFS ZIPs on this device to plan a trip.</p>
+              <label for="gtfs">Metro / Sound Transit ZIP files</label>
+              <input type="file" id="gtfs" accept=".zip,application/zip" multiple />
+              <p><a href="https://kingcounty.gov/so-so/dept/metro/rider-tools/mobile-and-web-apps/#toc-transit-data-terms-of-use">Metro feed and terms</a> · <a href="https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd/otd-downloads">Sound Transit feed and terms</a></p>
+              <p id="feed-status" role="status">No timetable loaded.</p>
+            </details>
+            <details>
+              <summary>Surface, hills &amp; leg targets</summary>
+              <div class="prefs">
+                <label class="check"><input id="flat" type="checkbox" /> Prefer flatter routes</label>
+                <label for="surface">Preferred surface</label>
+                <select id="surface"><option value="any">Any surface</option><option value="paved">Paved</option><option value="unpaved">Unpaved</option></select>
+                <label for="grade">Max uphill grade (%)</label>
+                <input id="grade" type="number" min="0" max="100" step="any" placeholder="No limit" />
+                <label for="climb">Max sustained climb (m)</label>
+                <input id="climb" type="number" min="0" step="any" placeholder="No limit" />
+                <p>Grade uses a smoothed 60 m window. Dips under 6 m count as part of the same climb. Routes with elevation gaps cannot meet a hard cap.</p>
+                <div id="legs"></div>
+              </div>
+            </details>
+            <button class="button primary" id="generate" type="submit">Generate routes <span aria-hidden="true">→</span></button>
+            <p id="status" role="status">Loading the Seattle network…</p>
+            <details id="offline-options" hidden>
+              <summary>Offline map and routing</summary>
+              <p>Save the current network and map to this browser. Download over Wi-Fi if possible.</p>
+              <div class="route-actions"><button type="button" class="button subtle" id="offline-download">Download for offline</button><button type="button" class="button subtle" id="offline-remove" hidden>Remove offline data</button></div>
+              <p id="offline-status" role="status"></p>
+            </details>
+          </form>
+          <section id="results" class="results" aria-labelledby="results-title" hidden>
+            <p class="eyebrow"><span></span> THE RUN</p>
+            <h2 id="results-title">Route options</h2>
+            <div id="alternatives" class="alternatives"></div>
+            <p class="compare-note" id="compare-note" hidden>Focus or hover another option to preview its path as a dotted line.</p>
+            <div class="more-routes" id="more-routes" hidden>
+              <button id="generate-more" type="button" class="button subtle">Generate more routes <span aria-hidden="true">+</span></button>
+              <p id="more-status" class="note" role="status"></p>
+            </div>
+            <div id="route-detail"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+    <footer><span>Seattle Stride · Private by design</span><nav aria-label="Data and help"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a><a href="./sources.html">Data &amp; coverage</a><a href="https://support.garmin.com/en-GB/?faq=wKuZXCaZRP4mWPX5aRz5h5&amp;tab=topics" target="_blank" rel="noopener noreferrer">Import into Garmin</a></nav></footer>
+    <dialog id="saved-dialog" aria-labelledby="saved-title"><div class="dialog-heading"><h2 id="saved-title">Saved runs</h2><form method="dialog"><button class="button subtle" type="submit">Close</button></form></div><div id="saved-list"></div></dialog>
+    <dialog id="name-dialog" aria-labelledby="name-title">
+      <form id="name-form" class="name-form">
+        <h2 id="name-title">Save this run</h2>
+        <p>Saved runs stay in this browser.</p>
+        <label for="save-name">Run name</label>
+        <input id="save-name" type="text" maxlength="80" autocomplete="off" required />
+        <p id="save-error" class="note" role="status"></p>
+        <div class="route-actions"><button class="button secondary" type="submit">Save on this device</button><button class="button subtle" type="button" id="name-cancel">Cancel</button></div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

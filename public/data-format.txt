@@ -1,0 +1,49 @@
+Seattle Stride static data format
+================================
+
+OpenStreetMap network and context:
+Copyright OpenStreetMap contributors, made available under ODbL 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+File suffix .gz denotes a gzip member, unless the HTTP client already
+decoded Content-Encoding. Both network formats use little endian headers.
+The STR1 format (benchmark slice) is:
+
+  4 bytes      ASCII STR1
+  uint32       position count N
+  uint32       segment count E
+  int32[N*2]   pairs of longitude, latitude in WGS84 millionths of a degree
+  uint32[E*3]  zero-based endpoint A, endpoint B, segment flags
+
+STR2 (compact release) uses the same header with "STR2" in the first
+four bytes. Following it are N pairs of signed ZigZag-encoded LEB128
+deltas (longitude and latitude separately, starting at zero) and E
+triplets of unsigned LEB128 delta A, unsigned LEB128 B minus A, and
+one raw byte of flags. Edges are sorted by A, and B is at least A.
+Coordinate and height precision are unchanged from STR1.
+
+Flag bits 0..2: 0 trail, 1 shared path, 2 sidewalk, 3 local street,
+4 arterial, 5 stairs. Bits 3..4: 0 unknown surface, 1 paved, 2 unpaved.
+Bit 5: elevation uncertain on this segment. Bit 6: permits A to B.
+Bit 7: permits B to A. OSM node sharing defines intersections. Densified
+positions do not create external connections.
+
+context.json.gz contains GeoJSON map and amenities plus [name, longitude,
+latitude] place entries. These are separate from the independent city.json.gz
+municipal reference layers, whose embedded source metadata accompanies
+each layer.
+
+elevation.bin.gz (USGS 3DEP) contains one int16 per position in the pedestrian
+network: terrain elevation in decimeters, or -32768 for missing data.
+This layer is separate from the ODbL database. Segment flags identify
+structures where terrain samples must not be used to represent the route.
+
+The release also includes regular Mapbox Vector Tiles under tiles/z/x/y.pbf.
+The source layer "osm" contains simplified basemap features from
+context.json.gz with a "kind" property. lookup.json.gz contains only
+places and amenities to avoid downloading the full map database at launch.
+The tile manifest records the exact standard XYZ tile range and digests.
+
+manifest.json supplies source file versions and SHA-256 integrity hashes
+over the exact compressed files.
