@@ -38,7 +38,7 @@ export async function downloadOffline(info: Manifest, base: string, engine: stri
   current.hash = '';
   const app = new URL('./', active.scope);
   const shell = new Set([current.href, app.href, new URL('index.html', app).href]);
-  const known = ['stride.svg', 'sources.html', 'source-manifest.json', 'data-format.txt', 'third-party-notices.txt'];
+  const known = ['stride.svg', 'sources.html', 'source-manifest.json', 'data-format.txt', 'third-party-notices.txt', 'LICENSE'];
   for (const file of known) shell.add(new URL(file, app).href);
   for (const element of document.querySelectorAll<HTMLScriptElement | HTMLLinkElement>('script[type="module"], link[rel="stylesheet"], link[rel="modulepreload"]')) {
     const url = 'src' in element ? element.src : element.href;

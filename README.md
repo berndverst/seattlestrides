@@ -4,7 +4,9 @@ Seattle Stride is a static, local-first running route planner. The browser serve
 
 ## Run and publish
 
-Use Node.js 24 and run `npm ci`, then `npm run dev`. The built app from `npm run build` is in `dist`. `npm run preview` serves it locally. Relative asset URLs support GitHub Pages project subpaths. After adding an authorized GitHub repository, enable **GitHub Actions** as the Pages source in Settings and run the supplied Pages workflow against `main`. Nothing is published by a local build.
+Use Node.js 24 and run `npm ci`, then `npm run dev`. The built app from `npm run build` is in `dist`. `npm run preview` serves it locally. Relative asset URLs support GitHub Pages project subpaths and custom domains. The supplied Pages workflow deploys `main` when **GitHub Actions** is the publishing source in repository settings. Nothing is published by a local build.
+
+The configured Pages domain is `run.bernd.dev`. Its DNS record is a DNS-only `CNAME` from `run` to `berndverst.github.io` (no repository suffix). Actions-based Pages reads the custom domain from repository settings, not a `CNAME` file. After DNS resolves and GitHub issues a certificate, enable **Enforce HTTPS** in Pages settings if it isn't already enabled.
 
 The app loads the Seattle snapshot by default; `?snapshot=slice` selects the benchmark slice. Press **Start**, **Finish**, or **+ Waypoint** on the map toolbar to place a pin, drag a placed pin to move it, or use the keyboard-accessible search/coordinate fields. Choose **Layers** to toggle water, restrooms, and full mile or kilometer markers. **Generate more routes** keeps the current settings and earlier choices; it searches six bounded rounds and retains at most fifteen options. Materially similar parallel paths are filtered.
 
@@ -17,6 +19,8 @@ On the production build over HTTPS or loopback, **Offline map and routing** down
 Choose **Transit + run** and load one or both unchanged agency ZIPs in **Transit schedule**. Use the actual King County Metro and Sound Transit feed links and terms linked in the app. A transformed schedule is deliberately not included in the release: Sound Transit's terms forbid changing its published data. Schedules are indexed on-device, expire, and do not account for live service, fares, frequency-only trips, guaranteed transfers, elevators, or official station access. Mapped walk segments can require an unverified short snap to the stop.
 
 ## Data pipeline
+
+The [MIT license](LICENSE) applies to the app code, not to third-party data or dependencies. The release includes dependency notices and preserves each dataset's own license and attribution.
 
 - `public/data/manifest.json` and `public/slice/manifest.json` record asset digests and sizes. The map's [data and coverage page](public/sources.html) links to source terms and downloadable ODbL databases. The [binary format](public/data-format.txt) documents those files. Municipal sources and their layer timestamps are embedded in `city.json.gz`; use `tools/city.py` to snapshot them again. The GIS layers are separate from OSM routing data.
 - Python 3.14: `python -m pip install -r tools/requirements.txt`. Compile pinned source inputs with `python tools/compile.py --osm path/to/washington.osm.pbf --boundary path/to/seattle.geojson --dem path/to/one-meter.tif --dem path/to/fallback.tif --overlay path/to/city.json --out public/data`. Repeat `--dem` in order of preference. `--slice --out public/slice` runs the slice without a boundary. `python tools/city.py --out path/to/city.json` fetches current City and County layers; use `--attach public/data --cached` to refresh overlays without replacing the graph.

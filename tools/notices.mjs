@@ -1,7 +1,8 @@
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = process.argv[2] ?? 'dist';
+copyFileSync('LICENSE', join(root, 'LICENSE'));
 const packages = JSON.parse(readFileSync('package-lock.json', 'utf8')).packages;
 const output = ['Seattle Stride - notices for bundled JavaScript dependencies'];
 for (const [location, spec] of Object.entries(packages)) {
